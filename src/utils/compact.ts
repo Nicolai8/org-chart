@@ -1,7 +1,7 @@
-import { D3Node, OrgChartDataItem, OrgChartOptions } from '../types';
-import { d3 } from '../constants';
-import { getNumber } from './core';
-import { getDirectChildren } from './children';
+import { D3Node, OrgChartDataItem, OrgChartOptions } from '../types.js';
+import { d3 } from '../constants.js';
+import { getNumber } from './core.js';
+import { getDirectChildren } from './children.js';
 
 const groupBy = <T>(
   array: Array<T>,

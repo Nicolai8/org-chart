@@ -1,4 +1,4 @@
-import { D3Node, OrgChartDataItem } from '../types';
+import { D3Node, OrgChartDataItem } from '../types.js';
 
 export const setExpandedFlag = <TData extends OrgChartDataItem = OrgChartDataItem>(
   node: D3Node<TData> | null,

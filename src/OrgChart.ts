@@ -1,6 +1,6 @@
-import { getChartOptions } from './options';
-import { LibName, d3 } from './constants';
-import { isEdge, createRandomString, getNumber } from './utils/core';
+import { getChartOptions } from './options.js';
+import { LibName, d3 } from './constants.js';
+import { isEdge, createRandomString, getNumber } from './utils/core.js';
 import {
   D3Node,
   ExportImgOptions,
@@ -9,7 +9,7 @@ import {
   OrgChartConnection,
   OrgChartDataItem,
   OrgChartOptions,
-} from './types';
+} from './types.js';
 import { BaseType, Selection } from 'd3-selection';
 import { D3ZoomEvent, ZoomBehavior, ZoomedElementBaseType, ZoomTransform } from 'd3-zoom';
 import { FlextreeLayout } from 'd3-flextree';
@@ -21,7 +21,7 @@ import {
   nodeHeight,
   nodeWidth,
   setCompactDefaultOptions,
-} from './utils/compact';
+} from './utils/compact.js';
 import {
   collapseCompact,
   expandCompact,
@@ -30,11 +30,11 @@ import {
   getNodeChildren,
   setExpandedFlag,
   collapseInitiallyExpanded,
-} from './utils/children';
-import { downloadImage, toDataURL } from './utils/image';
-import { renderOrUpdateNodes, restyleForeignObjectElements } from './render/nodes';
-import { renderOrUpdateLinks } from './render/links';
-import { renderOrUpdateConnections } from './render/connections';
+} from './utils/children.js';
+import { downloadImage, toDataURL } from './utils/image.js';
+import { renderOrUpdateNodes, restyleForeignObjectElements } from './render/nodes.js';
+import { renderOrUpdateLinks } from './render/links.js';
+import { renderOrUpdateConnections } from './render/connections.js';
 
 export class OrgChart<TData extends OrgChartDataItem = OrgChartDataItem> {
   private id = `${LibName}_${createRandomString()}`;

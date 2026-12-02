@@ -1,8 +1,8 @@
 import { BaseType, Selection } from 'd3-selection';
-import { D3Node, FlextreeD3Node, OrgChartDataItem, OrgChartOptions } from '../types';
-import { d3 } from '../constants';
-import { isEdge } from '../utils/core';
-import { nodeHeight, nodeWidth } from '../utils/compact';
+import { D3Node, FlextreeD3Node, OrgChartDataItem, OrgChartOptions } from '../types.js';
+import { d3 } from '../constants.js';
+import { isEdge } from '../utils/core.js';
+import { nodeHeight, nodeWidth } from '../utils/compact.js';
 
 const collapseBtn = `<svg viewBox="0 0 18 18" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
   <!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->

@@ -1,6 +1,6 @@
-import { D3Node, FlextreeD3Node, OrgChartDataItem, OrgChartOptions } from '../types';
+import { D3Node, FlextreeD3Node, OrgChartDataItem, OrgChartOptions } from '../types.js';
 import { Selection } from 'd3-selection';
-import { isEdge } from '../utils/core';
+import { isEdge } from '../utils/core.js';
 
 export const renderOrUpdateLinks = <TData extends OrgChartDataItem = OrgChartDataItem>(
   options: OrgChartOptions<TData>,
