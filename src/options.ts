@@ -1,8 +1,8 @@
-import { d3 } from './constants';
-import { D3Node, OrgChartConnection, OrgChartDataItem, OrgChartOptions } from './types';
+import { d3 } from './constants.js';
+import { D3Node, OrgChartConnection, OrgChartDataItem, OrgChartOptions } from './types.js';
 import { BaseType } from 'd3-selection';
-import { getTextWidth } from './utils/core';
-import { diagonal, hdiagonal } from './utils/calculations';
+import { getTextWidth } from './utils/core.js';
+import { diagonal, hdiagonal } from './utils/calculations.js';
 
 const canvasContext = document.createElement('canvas').getContext('2d');
 

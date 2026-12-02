@@ -1,4 +1,5 @@
 import { selection, select, selectAll, Selection, BaseType } from "d3-selection";
+import 'd3-transition'; // augments Selection.prototype.transition (types + runtime)
 import { max, min, sum, cumsum } from 'd3-array';
 import { stratify } from 'd3-hierarchy';
 import { zoom, zoomIdentity } from 'd3-zoom';

@@ -1,4 +1,4 @@
-import { OrgChart } from './OrgChart';
-export * from './types';
+import { OrgChart } from './OrgChart.js';
+export * from './types.js';
 
 export default OrgChart;

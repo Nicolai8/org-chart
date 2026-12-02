@@ -1,4 +1,4 @@
-import { Coords } from '../types';
+import { Coords } from '../types.js';
 
 /* Horizontal diagonal generation algorithm - https://observablehq.com/@bumbeishvili/curved-edges-compact-horizontal */
 export const hdiagonal = function (s: Coords, t: Coords, m?: Coords, offsets?: { sy: number }): string {

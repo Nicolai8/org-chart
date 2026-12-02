@@ -1,4 +1,4 @@
-import { D3Node, OrgChartConnection, OrgChartDataItem, OrgChartOptions } from '../types';
+import { D3Node, OrgChartConnection, OrgChartDataItem, OrgChartOptions } from '../types.js';
 import { Selection } from 'd3-selection';
 
 export const renderOrUpdateConnections = <TData extends OrgChartDataItem = OrgChartDataItem>(
