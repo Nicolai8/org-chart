@@ -32,7 +32,7 @@ import {
   collapseInitiallyExpanded,
 } from './utils/children.js';
 import { downloadImage, toDataURL } from './utils/image.js';
-import { renderOrUpdateNodes, restyleForeignObjectElements } from './render/nodes.js';
+import { renderOrUpdateNodes, restyleAllForeignObjectElements } from './render/nodes.js';
 import { renderOrUpdateLinks } from './render/links.js';
 import { renderOrUpdateConnections } from './render/connections.js';
 
@@ -70,6 +70,10 @@ export class OrgChart<TData extends OrgChartDataItem = OrgChartDataItem> {
   setOptions(options?: Partial<OrgChartOptions<TData>>) {
     this.options = merge(this.options, options || {});
     return this;
+  }
+
+  setData(newData: TData[] | null) {
+    this.options.data = newData;
   }
 
   render() {
@@ -270,7 +274,6 @@ export class OrgChart<TData extends OrgChartDataItem = OrgChartDataItem> {
       this.onNodeClick.bind(this),
       this.onButtonClick.bind(this),
       this.onCompactGroupCollapseButtonClick.bind(this),
-      this.svg!,
     );
 
     // Store the old positions for transition.
@@ -483,7 +486,7 @@ export class OrgChart<TData extends OrgChartDataItem = OrgChartDataItem> {
 
     // Apply new styles to the foreign object element
     if (isEdge()) {
-      restyleForeignObjectElements(this.getOptions(), this.svg!);
+      restyleAllForeignObjectElements(this.getOptions(), this.svg!);
     }
   }
 
@@ -726,7 +729,7 @@ export class OrgChart<TData extends OrgChartDataItem = OrgChartDataItem> {
   /**
    * This function can be invoked via chart.setExpanded API, it expands or collapses particular node
    */
-  setExpanded(id: string, expandedFlag: boolean = true) {
+  setExpanded(id: string, expandedFlag: boolean = true, applyToCompact: boolean = true) {
     // Retrieve node by node Id
     const node = this.allNodes.filter(({ data }) => this.getNodeId(data) === id)[0];
 
@@ -734,7 +737,7 @@ export class OrgChart<TData extends OrgChartDataItem = OrgChartDataItem> {
       console.warn(`${LibName} setExpanded: Node with id (${id}) not found in the tree`);
       return this;
     }
-    setExpandedFlag(node, expandedFlag);
+    setExpandedFlag(node, expandedFlag, applyToCompact);
 
     return this;
   }
